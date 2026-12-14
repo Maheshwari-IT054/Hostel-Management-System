@@ -1,3 +1,4 @@
+
 {
   "name": "hostel-management",
   "version": "1.0.0",
@@ -8,13 +9,14 @@
   },
   "scripts": {
     "dev": "node dev.js",
-    "dev:backend": "npm --prefix backend run dev",
-    "dev:frontend": "npm --prefix frontend run dev",
-    "install:all": "npm --prefix backend install && npm --prefix frontend install --include=dev",
-    "build": "npm --prefix backend install && npm --prefix frontend install --include=dev && npm --prefix frontend run build",
-    "start": "node server.js"
-    "start:backend": "npm --prefix backend start",
-    "db:init": "node backend/scripts/initDb.js",
-    "db:setup": "node backend/scripts/ensureSchema.js"
+    "dev:backend": "node server.js",
+    "dev:frontend": "vite",
+    "install:all": "npm install",
+    "build": "npm run build:frontend",
+    "build:frontend": "vite build",
+    "start": "node server.js",
+    "start:backend": "node server.js",
+    "db:init": "node scripts/initDb.js",
+    "db:setup": "node scripts/ensureSchema.js"
   }
 }
