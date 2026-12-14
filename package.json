@@ -1,0 +1,14 @@
+{
+  "name": "hostel-management",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Root workspace launcher for Hostel Room Records Management System",
+  "scripts": {
+    "dev": "node dev.js",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "start:backend": "npm --prefix backend start",
+    "build": "npm --prefix frontend run build",
+    "db:init": "node backend/scripts/initDb.js"
+  }
+}
