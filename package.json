@@ -3,7 +3,7 @@
   "name": "hostel-management",
   "version": "1.0.0",
   "private": true,
-  "description": "Hostel Room Records Management System (React + Vite + Express + PostgreSQL)",
+  "description": "Hostel Room Records Management System",
   "engines": {
     "node": ">=18.0.0"
   },
@@ -11,12 +11,21 @@
     "dev": "node dev.js",
     "dev:backend": "node server.js",
     "dev:frontend": "vite",
-    "install:all": "npm install",
-    "build": "npm run build:frontend",
-    "build:frontend": "vite build",
-    "start": "node server.js",
-    "start:backend": "node server.js",
-    "db:init": "node scripts/initDb.js",
-    "db:setup": "node scripts/ensureSchema.js"
+    "build": "vite build",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "pg": "^8.13.1",
+    "lucide-react": "^0.469.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.3"
   }
 }
+
