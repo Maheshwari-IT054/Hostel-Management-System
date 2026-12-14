@@ -55,6 +55,13 @@ app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/buildings', buildingRoutes);
 app.use('/api/floors', floorRoutes);
 app.use('/api/allocations', allocationRoutes);
+// Serve React frontend
+app.use(express.static(path.join(__dirname, '../dist')));
+
+// React frontend routes
+app.get(/^\/(?!api\/).*/, (req, res) => {
+  res.sendFile(path.join(__dirname, '../dist/index.html'));
+});
 
 app.use(notFoundHandler);
 app.use(errorHandler);
