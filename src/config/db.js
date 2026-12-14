@@ -1,13 +1,13 @@
+
 const { Pool } = require('pg');
 require('dotenv').config();
 
 const pool = new Pool({
-  host: process.env.PGHOST || process.env.DB_HOST || 'localhost',
-  port: Number(process.env.PGPORT || process.env.DB_PORT) || 5432,
-  database: process.env.PGDATABASE || process.env.DB_NAME || 'hostel_management',
-  user: process.env.PGUSER || process.env.DB_USER || 'postgres',
-  password: String(process.env.PGPASSWORD ?? process.env.DB_PASSWORD ?? ''),
-  connectionTimeoutMillis: 5000,
+  connectionString: process.env.DATABASE_URL,
+  ssl: process.env.NODE_ENV === 'production'
+    ? { rejectUnauthorized: false }
+    : false,
+  connectionTimeoutMillis: 10000,
 });
 
 pool.on('error', (err) => {
